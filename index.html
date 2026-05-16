@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perjalanan Kita</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#020617;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+  linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.88)),
+  url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2000&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+  z-index:-5;
+}
+
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity:.35;
+  animation:stars 120s linear infinite;
+  z-index:-4;
+}
+
+@keyframes stars{
+  from{
+    transform:translateY(0);
+  }
+  to{
+    transform:translateY(-3000px);
+  }
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  width:100%;
+  padding:25px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(15px);
+  z-index:999;
+}
+
+nav h2{
+  font-size:30px;
+  font-weight:700;
+}
+
+nav ul{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content{
+  max-width:1000px;
+}
+
+.hero h1{
+  font-size:95px;
+  line-height:1.1;
+  margin-bottom:25px;
+  font-weight:800;
+
+  background:linear-gradient(to right,#fff,#38bdf8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  font-size:22px;
+  line-height:2;
+  color:#dbeafe;
+  margin-bottom:40px;
+}
+
+.btn{
+  display:inline-block;
+  padding:18px 40px;
+  border-radius:100px;
+  text-decoration:none;
+  background:linear-gradient(to right,#0ea5e9,#38bdf8);
+  color:white;
+  font-weight:600;
+  transition:.4s;
+  box-shadow:0 10px 40px rgba(56,189,248,.4);
+}
+
+.btn:hover{
+  transform:translateY(-6px) scale(1.05);
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+  position:fixed;
+  right:30px;
+  bottom:30px;
+  width:65px;
+  height:65px;
+  border:none;
+  border-radius:50%;
+  background:linear-gradient(to right,#0ea5e9,#38bdf8);
+  color:white;
+  font-size:24px;
+  cursor:pointer;
+  z-index:99999;
+  transition:.3s;
+  box-shadow:0 10px 40px rgba(56,189,248,.5);
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+}
+
+/* SECTION */
+
+section{
+  padding:120px 8%;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.title h2{
+  font-size:60px;
+  margin-bottom:15px;
+}
+
+.title p{
+  color:#cbd5e1;
+  font-size:18px;
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.6s ease;
+  transform-style:preserve-3d;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(15px);
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.03);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+}
+
+.card img{
+  filter:contrast(1.1) saturate(1.2);
+  transition:.6s ease;
+}
+
+.card:hover{
+  transform:translateY(-15px);
+  box-shadow:0 20px 50px rgba(56,189,248,.25);
+}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transition:.6s;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+}
+
+.card-content{
+  position:absolute;
+  bottom:0;
+  left:0;
+  padding:25px;
+  z-index:2;
+}
+
+.card-content h3{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.card-content p{
+  color:#e2e8f0;
+  line-height:1.8;
+}
+
+/* MAP */
+
+.map-box{
+  border-radius:30px;
+  overflow:hidden;
+  margin-top:50px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.map-box iframe{
+  width:100%;
+  height:500px;
+  border:none;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:50px 20px;
+  background:rgba(0,0,0,.3);
+  color:#cbd5e1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+  font-size:55px;
+}
+
+.hero p{
+  font-size:17px;
+}
+
+.title h2{
+  font-size:40px;
+}
+
+nav ul{
+  display:none;
+}
+
+}
+.popup{
+  animation: fadeIn .3s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.popup.hide{
+  animation: fadeOut .3s ease forwards;
+}
+
+@keyframes fadeOut{
+  from{
+    opacity:1;
+    transform:scale(1);
+  }
+  to{
+    opacity:0;
+    transform:scale(1.05);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+<source src="musik.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵
+</button>
+
+<div class="bg"></div>
+<div class="stars"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>Liburan Kita</h2>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#gallery">Galeri</a></li>
+<li><a href="#map">Map</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Perjalanan<br>
+Penuh Cerita
+</h1>
+
+<p>
+Tentang perjalanan,
+tawa,
+dan kenangan
+yang akan selalu kita ingat selamanya.
+</p>
+
+<a href="#gallery" class="btn">
+Lihat Kenangan
+</a>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="title">
+
+<h2>Galeri Perjalanan</h2>
+
+<p>
+20 kenangan terbaik dalam perjalanan ini.
+</p>
+
+</div>
+
+<div class="gallery" id="galleryContainer"></div>
+
+</section>
+
+<!-- MAP -->
+
+<section id="map">
+
+<div class="title">
+
+<h2>Peta Perjalanan</h2>
+
+<p>
+Tempat-tempat yang pernah kita datangi bersama.
+</p>
+
+</div>
+
+<!-- PILIH KOTA -->
+
+<div style="
+display:flex;
+justify-content:center;
+margin-bottom:30px;
+">
+
+<select id="citySelect" onchange="changeMap()"
+
+style="
+padding:15px 25px;
+border:none;
+border-radius:15px;
+font-size:18px;
+background:rgba(255,255,255,.1);
+color:white;
+backdrop-filter:blur(10px);
+outline:none;
+cursor:pointer;
+">
+
+<option value="jakarta">Jakarta</option>
+<option value="bandung">Bandung</option>
+<option value="yogyakarta">Yogyakarta</option>
+<option value="bali">Bali</option>
+<option value="surabaya">Surabaya</option>
+<option value="malang">Malang</option>
+<option value="semarang">Semarang</option>
+
+</select>
+
+</div>
+
+<!-- MAP -->
+
+<div class="map-box">
+
+<iframe 
+id="mapFrame"
+src="https://maps.google.com/maps?q=jakarta&t=&z=10&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Perjalanan Kita • Dibuat Dengan Kenangan
+</footer>
+
+<script>
+
+/* MUSIC */
+const music = document.getElementById('bgMusic');
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+
+/* 👇 TARUH DI SINI */
+document.body.addEventListener('click', () => {
+  music.play().catch(() => {});
+}, { once: true });
+/* FOTO */
+
+const photos = [
+
+{
+title:"Pantai Senja",
+desc:"Langit sore terbaik dalam perjalanan ini.",
+img:"https://files.catbox.moe/fzxoxn.jpg",
+img2:"https://files.catbox.moe/gokqyt.PNG",
+img3:"https://files.catbox.moe/w7mngm.JPG",
+video:"https://files.catbox.moe/um73rg.mp4"
+},
+
+{
+title:"Pegunungan",
+desc:"Dingin yang terasa menenangkan.",
+img:"https://files.catbox.moe/w7mngm.JPG",
+img2:"https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+video:"https://files.catbox.moe/htdqvo.mp4"
+},
+
+{
+title:"Camping",
+desc:"Malam penuh cerita dan tawa.",
+img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Hutan Hijau",
+desc:"Suasana yang bikin lupa masalah.",
+img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1500534314209-a26db0f5bfc5?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Gunung Tinggi",
+desc:"Pemandangan luar biasa dari atas.",
+img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Road Trip",
+desc:"Jalan panjang penuh cerita.",
+img:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Senja Laut",
+desc:"Langit jingga yang indah.",
+img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Air Terjun",
+desc:"Suara alam paling menenangkan.",
+img:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Danau",
+desc:"Tenang seperti perjalanan ini.",
+img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Pendakian",
+desc:"Capek yang terbayar sempurna.",
+img:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Kota Malam",
+desc:"Lampu kota yang tak pernah padam.",
+img:"https://images.unsplash.com/photo-1491884662610-dfcd28f30cfb?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1496307653780-42ee777d4833?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Pantai Biru",
+desc:"Air jernih seperti mimpi.",
+img:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Bunga Musim Semi",
+desc:"Warna kehidupan yang indah.",
+img:"https://images.unsplash.com/photo-1468327768560-75b778cbb551?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1468581264429-2548ef9eb732?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Desa Tenang",
+desc:"Hidup sederhana penuh makna.",
+img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Langit Bintang",
+desc:"Malam penuh harapan.",
+img:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Jalan Sunyi",
+desc:"Perjalanan tanpa suara.",
+img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Sawah Hijau",
+desc:"Ketenangan pedesaan.",
+img:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1500534314209-a25dbb2bd429?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Jembatan Indah",
+desc:"Penghubung cerita kita.",
+img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+},
+
+{
+title:"Pelabuhan",
+desc:"Tempat awal dan akhir perjalanan.",
+img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200",
+video:"https://www.w3schools.com/html/movie.mp4"
+},
+
+{
+title:"Matahari Terbit",
+desc:"Awal hari penuh harapan baru.",
+img:"https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200",
+img2:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1200",
+img3:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200",
+video:"https://www.w3schools.com/html/mov_bbb.mp4"
+}
+
+];
+
+/* TAMPILKAN FOTO */
+
+galleryContainer.innerHTML = photos.map((photo, index) => `
+  <div class="card" onclick="openGallery(${index})">
+    <img src="${photo.img}">
+    <div class="overlay"></div>
+    <div class="card-content">
+      <h3>${photo.title}</h3>
+      <p>${photo.desc}</p>
+    </div>
+  </div>
+`).join('');
+
+/* GANTI MAP */
+
+function changeMap(){
+
+const city = document.getElementById('citySelect').value;
+
+const map = document.getElementById('mapFrame');
+
+map.src = `https://maps.google.com/maps?q=${city}&t=&z=10&ie=UTF8&iwloc=&output=embed`;
+
+}
+/* POPUP */
+
+function openGallery(index){
+
+currentIndex = index; // simpan posisi
+
+const photo = photos[index];
+
+let popup = document.createElement('div');
+popup.classList.add('popup');
+popup.style.position='fixed';
+popup.style.inset='0';
+popup.style.background='rgba(0,0,0,.97)';
+popup.style.zIndex='999999';
+popup.style.overflow='auto';
+popup.style.padding='60px';
+
+popup.innerHTML = `
+
+<div style="max-width:1200px;margin:auto">
+
+<h1 style="
+font-size:60px;
+margin-bottom:20px;
+">
+${photo.title}
+</h1>
+
+<p style="
+font-size:20px;
+line-height:2;
+color:#cbd5e1;
+margin-bottom:40px;
+">
+Tidak semua perjalanan harus sempurna untuk menjadi indah.
+Karena terkadang,
+yang membuat sebuah tempat terasa spesial adalah siapa yang ada di samping kita.
+</p>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+margin-bottom:50px;
+">
+
+<img src="${photo.img}" style="
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:25px;
+">
+
+<img src="${photo.img2}" style="
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:25px;
+">
+
+<img src="${photo.img3}" style="
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:25px;
+">
+
+</div>
+
+<h2 style="
+font-size:40px;
+margin-bottom:25px;
+">
+Video Perjalanan
+</h2>
+
+<video controls autoplay muted style="
+width:100%;
+border-radius:30px;
+margin-bottom:40px;
+box-shadow:0 20px 60px rgba(0,0,0,.5);
+">
+
+<source src="${photo.video}" type="video/mp4">
+
+</video>
+
+<div style="
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+">
+
+<button onclick="this.parentElement.parentElement.parentElement.remove()"
+
+style="
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#ef4444;
+color:white;
+font-size:18px;
+cursor:pointer;
+">
+
+Tutup
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+document.body.appendChild(popup);
+
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.popup').forEach(el => el.remove());
+  }
+});
+</script>
+
+</body>
+</html>
